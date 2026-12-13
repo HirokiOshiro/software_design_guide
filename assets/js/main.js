@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     item.setAttribute('tabindex', '0');
     const copy = () => {
       const term = item.childNodes[0].textContent.trim();
-      const prompt = `以下の用語について、バイブコーディング（AIにコードを書かせる開発手法）における「設計」の文脈で教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜバイブコーディングの設計段階で重要か\n3. Webアプリ（例：備品予約システム）を例にした説明\n4. 関連する概念\n5. AIへの指示に活かすための実践的なアドバイス1つ`;
+      const prompt = `以下の用語について、エージェンティック・コーディング（AIエージェントに計画・実装・テストを任せる開発手法）における「設計」の文脈で教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜAIエージェントを使った開発の設計段階で重要か\n3. Webアプリ（例：備品予約システム）を例にした説明\n4. 関連する概念\n5. AIエージェントへの指示や結果の確認に活かすための実践的なアドバイス1つ`;
       navigator.clipboard.writeText(prompt);
       const original = item.innerHTML;
       item.classList.add('copied');

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ソフトウェア設計のことば — バイブコーディングで「どう作るか」を考えるためのガイド</title>
-<meta name="description" content="生成AIでコードを書く前に知っておきたい「設計」の考え方を、非エンジニア向けに解説。画面設計、データ設計、状態遷移、システム構成、設計の伝え方を具体例とともに学ぶ。">
+<title>ソフトウェア設計のことば — エージェンティック・コーディングで「どう作るか」を考えるためのガイド</title>
+<meta name="description" content="AIエージェントに開発を任せる前に知っておきたい「設計」の考え方を、非エンジニア向けに解説。画面設計、データ設計、状態遷移、システム構成、設計の伝え方を具体例とともに学ぶ。">
 <meta name="theme-color" content="#1a1a1a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ソフトウェア設計のことば — バイブコーディングで「どう作るか」を考えるためのガイド">
-<meta property="og:description" content="画面設計・データ設計・状態遷移・システム構成を、バイブコーディングの文脈で非エンジニア向けに解説する学習ガイド。">
+<meta property="og:title" content="ソフトウェア設計のことば — エージェンティック・コーディングで「どう作るか」を考えるためのガイド">
+<meta property="og:description" content="画面設計・データ設計・状態遷移・システム構成を、エージェンティック・コーディングの文脈で非エンジニア向けに解説する学習ガイド。">
 <meta property="og:site_name" content="ソフトウェア設計のことば">
-<meta property="og:url" content="https://oshirohiroki.github.io/">
-<meta property="og:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
+<meta property="og:url" content="https://hirokioshiro.github.io/software_design_guide/">
+<meta property="og:image" content="https://hirokioshiro.github.io/software_design_guide/assets/images/ogp-default.svg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ソフトウェア設計のことば — バイブコーディングで「どう作るか」を考えるためのガイド">
-<meta name="twitter:description" content="画面設計・データ設計・状態遷移・システム構成を、バイブコーディングの文脈で非エンジニア向けに解説する学習ガイド。">
-<meta name="twitter:image" content="https://oshirohiroki.github.io/assets/images/ogp-default.svg">
-<link rel="canonical" href="https://oshirohiroki.github.io/">
+<meta name="twitter:title" content="ソフトウェア設計のことば — エージェンティック・コーディングで「どう作るか」を考えるためのガイド">
+<meta name="twitter:description" content="画面設計・データ設計・状態遷移・システム構成を、エージェンティック・コーディングの文脈で非エンジニア向けに解説する学習ガイド。">
+<meta name="twitter:image" content="https://hirokioshiro.github.io/software_design_guide/assets/images/ogp-default.svg">
+<link rel="canonical" href="https://hirokioshiro.github.io/software_design_guide/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,12 +30,12 @@
 <!-- ═══════════════ Hero ═══════════════ -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Design for Vibe Coding</div>
+    <div class="hero-tag">Design for Agentic Coding</div>
     <h1>ソフトウェア「設計」のことば<br><em>「どう作るか」を考える</em></h1>
     <p class="hero-desc">
-      生成AIに「作って」と言う前に、「こう作ってほしい」と言えるようになるためのガイド。<br>
+      AIエージェントに「作って」と言う前に、「こう作ってほしい」と言えるようになるためのガイド。<br>
       画面設計、データ設計、状態遷移、システム構成 — ソフトウェアの設計を構成する4つの柱を、
-      バイブコーディングの文脈で非エンジニア向けに解説する。
+      エージェンティック・コーディングの文脈で非エンジニア向けに解説する。
     </p>
   </div>
 </header>
@@ -65,7 +65,15 @@
 
   <div class="epigraph">
     <p>設計は、見えるもの（画面、ボタン、入力欄）だけでなく、見えないもの（データの構造、状態の遷移、部品の境界線）についての判断の集合体である。</p>
-    <p>バイブコーディングにおける設計の目的は、正式な設計書を書くことではない。AIに「何を」「どの順序で」「どういう前提で」作らせるかの判断軸を、自分の中に持つことである。</p>
+    <p>エージェンティック・コーディングにおける設計の目的は、正式な設計書を書くことではない。AIエージェントに「何を」「どの順序で」「どういう前提で」作らせるか、そして出来上がったものを「何に照らして」確かめるか — その判断軸を、自分の中に持つことである。</p>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">💡 「バイブコーディング」から「エージェンティック・コーディング」へ</div>
+    <p class="text-sm mb-0">
+      本ガイドは当初、バイブコーディングの文脈で書かれました。<strong>バイブコーディング（Vibe Coding）</strong>は2025年初頭に広まった言葉で、AIの出力をほとんど読まずに受け入れ、雰囲気（vibe）で作り進める<em>態度</em>を指します。一方<strong>エージェンティック・コーディング（Agentic Coding）</strong>は、AIエージェントが計画・実装・テスト・修正を自律的に進め、人間が指示と検証を担う<em>開発の形</em>を指します。<br>
+      v0.2.0 から後者を前提に記述を改めました。どちらの場合も「設計」の中身は変わりません。ただ、AIが自分で判断して作り進める範囲が広がるほど、人間が事前に決めておくこと、つまり設計の重みは増します。
+    </p>
   </div>
 
   <p>「設計」と聞くと、UMLダイアグラムやER図といった専門的な図面を思い浮かべるかもしれません。しかし設計の本質は、図面そのものではなく<strong>「まだ存在しないシステムについて、事前に意思決定すること」</strong>です。</p>
@@ -93,8 +101,11 @@
 
   <p>これらの問いに「正解」はありません。プロジェクトの規模、利用者の数、データの性質によって最適な判断は変わります。大切なのは、<strong>これらの問いが存在することを知っていること</strong>、そして<strong>判断を先送りにしたことを自覚していること</strong>です。</p>
 
+  <p>AIエージェントは、こうした問いに答えが与えられていなくても止まりません。空白を自分の推測で埋め、複数のファイルにまたがる実装を一気に進めて「完了しました」と報告します。人間が答えを出さなかった問いは、<strong>消えるのではなく、エージェントが黙って決めた答えとしてコードの中に残る</strong>のです。設計とは、その答えを自分で選び直す行為だと言えます。</p>
+  <p>もう一つ、設計にはエージェント時代に重みを増した役割があります。それは<strong>検証の物差し</strong>になることです。コードをすべて読めなくても、「設計で決めたとおりになっているか」は確かめられます。逆に、設計がなければ「完了しました」という報告を受け入れてよいかを判断する基準がありません。</p>
+
   <h3>このガイドの構成</h3>
-  <p>設計を構成する4つの柱を、それぞれ独立した章で解説します。最後に、それらをAIにどう伝えるか、そしてどこまでやるべきかの匙加減を扱います。</p>
+  <p>設計を構成する4つの柱を、それぞれ独立した章で解説します。最後に、それらをAIエージェントにどう伝え、結果をどう確かめるか、そしてどこまでやるべきかの匙加減を扱います。</p>
 
   <div class="concept-flow">
     <div class="concept-box">
@@ -125,7 +136,7 @@
     <div class="concept-box">
       <div class="label">CHAPTER 05</div>
       <div class="name">AIに伝える</div>
-      <div class="desc">設計を指示に変換する</div>
+      <div class="desc">設計を指示と検証の基準にする</div>
     </div>
     <div class="concept-arrow">→</div>
     <div class="concept-box concept-box-accent">
@@ -137,8 +148,8 @@
 
   <div class="callout info">
     <div class="callout-title">💡 このガイドの前提</div>
-    本ガイドは「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Vibe Coding Preflight Guide</a>」の「設計を考える」章を深掘りした独立文書です。要件定義・品質・安全性についてはPreflight Guideを参照してください。<br>
-    また、実際に生成AIを活用してコーディングを進める際の参考情報として「<a href="https://hirokioshiro.github.io/ai_coding_guide/" target="_blank" rel="noopener">AI Coding Guide</a>」も作成しています。
+    本ガイドは「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a>」の「設計を考える」章を深掘りした独立文書です。要件定義・品質・安全性、およびAIエージェントとの協働の進め方（仕様駆動開発、検証のループ、エージェント固有のリスク）についてはPreflight Guideを参照してください。<br>
+    セキュリティについては「<a href="https://hirokioshiro.github.io/vibe_coding_security_guide/" target="_blank" rel="noopener">Vibe Coding Security Guide</a>」、実際に生成AIを活用してコーディングを進める際の参考情報としては「<a href="https://hirokioshiro.github.io/ai_coding_guide/" target="_blank" rel="noopener">AI Coding Companion Guide</a>」も作成しています。
   </div>
 </section>
 
@@ -259,18 +270,18 @@
     </div>
     <div class="compare-box">
       <span class="compare-label text-purple">Lv.2: Mermaid記法版</span>
-      <pre>graph TD
+      <pre>flowchart TD
   A[ログイン] --> B[備品一覧]
   B --> C[備品詳細]
   C --> D[予約確認]
   D --> B
   B --> E[マイ予約一覧]
   E --> C
-  B --> F[備品管理]
+  B -->|管理者のみ| F[備品管理]
   F --> B
 
-  style F stroke:#991b1b
-  note: F は管理者のみ</pre>
+  %% F は管理者のみ表示する
+  style F stroke:#991b1b</pre>
     </div>
   </div>
 
@@ -480,7 +491,7 @@
   </table>
 
   <div class="callout info">
-    <div class="callout-title">💡 バイブコーディングでありがちな失敗</div>
+    <div class="callout-title">💡 AIに機能を一つずつ足していくとありがちな失敗</div>
     <p class="text-sm mb-0">
       「タスクにカテゴリをつけたい」→「カテゴリ」というテキスト欄をタスクテーブルに追加 → 後から「1つのタスクに複数カテゴリをつけたい」→ テキスト欄ではカンマ区切りで対応 → 検索もフィルタもまともに動かない。最初に「1対多」か「多対多」かを考えておけば、中間テーブルで設計できたはずです。
     </p>
@@ -488,7 +499,7 @@
 
   <h3>「将来のことは将来考える」が通用しないケース</h3>
 
-  <p>バイブコーディングでは「とりあえず動くものを作る」が基本方針になりがちです。多くの場合それで問題ありませんが、データ構造に関しては例外です。特に以下の3つは、最初に決めておかないと後から修正が極めて困難です：</p>
+  <p>AIを使った開発では「とりあえず動くものを作る」が基本方針になりがちです。多くの場合それで問題ありませんが、データ構造に関しては例外です。特に以下の3つは、最初に決めておかないと後から修正が極めて困難です：</p>
 
   <div class="card-grid">
     <div class="card red">
@@ -506,6 +517,13 @@
       <div class="card-title purple-t">日時の扱い</div>
       <div class="card-desc">タイムゾーンを考慮するか。「作成日」は日付だけでよいか、時刻まで必要か</div>
     </div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ データ構造の変更をエージェントに任せるとき</div>
+    <p class="text-sm mb-0">
+      AIエージェントは、テーブル定義の変更（マイグレーション）を自分で書き、そのまま実行することもできます。そのため構造の変更が「簡単なこと」に見えますが、変わるのはコードだけではありません。<strong>すでに保存されている実データの移し替えが伴い、失敗すれば元に戻せない</strong>こともあります。構造を変えるときは、①変更内容をマイグレーションのファイルとして書かせて差分を確認する、②まず開発用のデータベースで試す、③実行前にバックアップを取る、の3点を最低限の手順にしてください。本番データベースの接続情報をエージェントに渡さないなど、権限の考え方は<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/#phase4" target="_blank" rel="noopener">Preflight Guideの安全性の章</a>を参照してください。
+    </p>
   </div>
 
   <div class="deepdive">
@@ -668,7 +686,7 @@
   <div class="callout info">
     <div class="callout-title">💡 「削除」は状態遷移のひとつ</div>
     <p class="text-sm mb-0">
-      データを本当に消す（物理削除）か、「削除済」フラグをつける（論理削除）かは、重要な設計判断です。バイブコーディングの規模感でも、業務データは論理削除にしておくと、「間違えて消してしまった」からの復旧が可能になります。「どの状態のデータを削除できるか」も状態遷移設計の一部です。
+      データを本当に消す（物理削除）か、「削除済」フラグをつける（論理削除）かは、重要な設計判断です。個人・小規模開発の規模感でも、業務データは論理削除にしておくと、「間違えて消してしまった」からの復旧が可能になります。「どの状態のデータを削除できるか」も状態遷移設計の一部です。
     </p>
   </div>
 
@@ -700,7 +718,9 @@
 
   <p>画面設計・データ設計・状態遷移は「何を作るか」の設計でした。システム構成は「どんな技術で作るか」の設計です。</p>
 
-  <p>非エンジニアにとって最も馴染みがないのはこの領域かもしれません。しかし、バイブコーディングの文脈では「正確に理解する」必要はなく、<strong>「どんな選択肢があり、それぞれの選択がどんな結果をもたらすか」</strong>を知っていれば十分です。</p>
+  <p>非エンジニアにとって最も馴染みがないのはこの領域かもしれません。しかし、エージェンティック・コーディングの文脈では「正確に理解する」必要はなく、<strong>「どんな選択肢があり、それぞれの選択がどんな結果をもたらすか」</strong>を知っていれば十分です。</p>
+
+  <p>ただし注意したいのは、構成を指定しなければ、<strong>AIエージェントが自分で選んでしまう</strong>ことです。フレームワーク、データベース、外部サービス、追加のライブラリ — エージェントは作業を進めるために何かを選び、多くの場合それをいちいち確認しません。この章の目的は、エージェントが選んだ構成を「受け入れてよいか」判断できる程度の見取り図を持つことです。</p>
 
   <h3>Webアプリケーションの基本構成</h3>
 
@@ -758,7 +778,7 @@
   <div class="callout info">
     <div class="callout-title">💡 BaaS（Backend as a Service）とは</div>
     <p class="text-sm mb-0">
-      Supabase、Firebase、Amplifyなど、データベース・認証・ファイルストレージなどの「バックエンド」機能をサービスとして提供するもの。自分でサーバーを立てる必要がなく、バイブコーディングの規模感では非常に有力な選択肢です。ただし「サービスの設計思想に沿った使い方」をする必要があり、自由度と引き換えに制約も受けます。
+      Supabase、Firebase、Amplifyなど、データベース・認証・ファイルストレージなどの「バックエンド」機能をサービスとして提供するもの。自分でサーバーを立てる必要がなく、個人・小規模開発の規模感では有力な選択肢です。ただし「サービスの設計思想に沿った使い方」をする必要があり、自由度と引き換えに制約も受けます。
     </p>
   </div>
 
@@ -796,7 +816,7 @@
 
   <p>フロントエンドとバックエンドが分離している場合、両者の間でデータをやりとりする窓口が<strong>API（Application Programming Interface）</strong>です。</p>
 
-  <p>APIの設計は、バイブコーディングの文脈では「AIに任せていい」部分と「人間が決めるべき」部分が明確に分かれます。</p>
+  <p>APIの設計は、AIエージェントに実装を任せる場合でも、「AIに任せていい」部分と「人間が決めるべき」部分が明確に分かれます。</p>
 
   <div class="card-grid">
     <div class="card orange">
@@ -895,40 +915,51 @@
 
   <table class="ref-table">
     <thead>
-      <tr><th>方法</th><th>適するとき</th><th>ツール例</th></tr>
+      <tr><th>方法</th><th>適するとき</th><th>具体例</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><span class="tag tag-comm">プロンプトに直接書く</span></td>
-        <td>1つの機能を依頼するとき</td>
-        <td>ChatGPT、Claude の通常のチャット</td>
+        <td>小さな機能を1つ依頼するとき</td>
+        <td>チャット型AIへの相談、エージェントへの個別の作業指示</td>
       </tr>
       <tr>
         <td><span class="tag tag-comm">ルールファイルとして設定</span></td>
         <td>プロジェクト全体を通じた一貫性が必要なとき</td>
-        <td>Cursor の <code class="inline">.cursorrules</code>、Claude の Project Instructions</td>
+        <td><code class="inline">AGENTS.md</code>、<code class="inline">CLAUDE.md</code> など、エージェントが作業開始時に読み込むファイル</td>
       </tr>
       <tr>
         <td><span class="tag tag-comm">設計文書をファイルで渡す</span></td>
         <td>複雑な構造を正確に伝えたいとき</td>
-        <td>Markdown ファイル、Mermaid ファイル</td>
+        <td>プロジェクト内に置いた Markdown ファイル（Mermaid の図を含む）。例：<code class="inline">docs/data.md</code></td>
       </tr>
     </tbody>
   </table>
 
-  <h3>ルールファイルの書き方</h3>
+  <p>AIエージェントを使う場合は、2番目と3番目、つまり<strong>「ファイルとしてプロジェクトの中に置く」方法が中心</strong>になります。チャットで伝えた設計は、会話が長くなると取りこぼされることがあります（AIが一度に扱える情報＝コンテキストには上限があるため）。ファイルに書いた設計は、エージェントが何度でも読み直せるうえ、人間にとっても「何を決めたか」の記録になります。</p>
 
-  <p>ルールファイルは、AIへのすべての指示の「前提条件」として常に適用される設計情報です。横断的関心事をここに定義しておくと、個別の機能を依頼するたびに繰り返す必要がなくなります。</p>
+  <h3>ルールファイルと設計文書の書き分け</h3>
+
+  <p>ルールファイルは、エージェントへのすべての指示の「前提条件」として常に読み込まれるファイルです。横断的関心事（すべての機能に共通する方針）をここに定義しておくと、個別の機能を依頼するたびに繰り返す必要がなくなります。</p>
+  <p>ただし、常に読み込まれるからこそ、<strong>長くしすぎない</strong>ことが大切です。画面一覧、ER図、状態遷移図のような詳細な設計は別のファイルに分け、ルールファイルからは「どこに何が書いてあるか」を示すにとどめます。</p>
 
   <div class="diagram-wrap">
     <pre class="pre-flow">
-# プロジェクト設計方針
+# AGENTS.md（設計方針の部分）
+
+## 設計文書
+- 画面一覧と画面遷移: docs/screens.md
+- データ構造（ER図）: docs/data.md
+- 状態遷移と操作権限: docs/states.md
+- 設計と実装が食い違う場合は、実装せずに質問すること
+- 設計を変更した場合は、該当する設計文書も更新すること
 
 ## データベース
 - ID: すべてのテーブルで UUID を使用
 - 日時: すべて UTC で保存。表示時にタイムゾーン変換
 - 論理削除: deleted_at カラムを使用。物理削除は行わない
 - 監査カラム: created_at, updated_at を全テーブルに付与
+- テーブル定義の変更はマイグレーションファイルで行い、実行前に確認を取ること
 
 ## 認証・認可
 - 認証: Supabase Auth を使用。自前でパスワード管理しない
@@ -946,6 +977,54 @@
 </pre>
   </div>
 
+  <div class="callout info">
+    <div class="callout-title">💡 ルールファイルの名前はツールによって違う</div>
+    <p class="text-sm mb-0">
+      <code class="inline">AGENTS.md</code> は、コーディングエージェントに指示を与えるためのオープンな形式で、「エージェントのためのREADME」と説明されています。一方、ツールごとに独自のファイル名もあります（例：Claude Code は <code class="inline">CLAUDE.md</code> を読み込み、その中から <code class="inline">AGENTS.md</code> を取り込む方法を公式ドキュメントで案内しています）。どのファイルが読み込まれるかは、使うツールの公式ドキュメントで確認してください。ルールファイルに書く内容（起動・テスト方法、禁止事項など）の全体像は、<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/#phase5" target="_blank" rel="noopener">Preflight Guideの「全体を織る」章</a>で扱っています。本ガイドでは、その中の<strong>設計方針</strong>の部分に絞っています。
+    </p>
+  </div>
+
+  <h3>設計を「検証の物差し」にする</h3>
+
+  <p>エージェントが「実装しました」と報告してきたとき、コードをすべて読んで確かめることは、非エンジニアには現実的ではありません。しかし、<strong>設計で決めたことは、そのまま確認項目に変換できます</strong>。設計は、指示であると同時に、結果を受け入れるかどうかを判断する物差しになります。</p>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>設計で決めたこと</th><th>確認項目に変換すると</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-screen">画面遷移図</span></td>
+        <td>すべての画面に、決めた経路でたどり着けるか。ログイン前に見えてはいけない画面が見えないか</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-screen">入出力の制約</span></td>
+        <td>上限を超える文字数、過去の日付、空欄などを入力したとき、決めたとおりに弾かれるか</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-data">データ構造</span></td>
+        <td>設計にないテーブルやカラムが勝手に追加されていないか。リレーション（1対多／多対多）が設計どおりか</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-state">状態遷移図</span></td>
+        <td>「矢印がない遷移」を実際に試したとき、拒否されるか（例：確定済の申請を編集できないか）</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-state">操作許可マトリクス</span></td>
+        <td>各ロールでログインし、許可されていない操作ができないか</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>これらの確認項目を、エージェントに<strong>自動テストとして書かせる</strong>こともできます。そのとき人間が見るべきなのはテストのコードではなく、<strong>テスト項目の一覧が設計と対応しているか</strong>です。とくに状態遷移の「許可しない遷移」や権限のチェックは、AIが正常系だけをテストして見落としやすい部分です。</p>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ 実装の前に「計画」と設計を突き合わせる</div>
+    <p class="text-sm mb-0">
+      AIコーディングツールの中には、ファイルを編集する前に計画を提示させる仕組みを持つものがあります（Claude Code のプランモードなど）。専用の仕組みがなくても「まず計画を示し、承認するまでファイルを変更しないで」と指示できます。提示された計画は、設計文書と照らし合わせてください。<strong>設計にない新しいテーブル、新しい状態、新しい外部サービス</strong>が含まれていたら、それはエージェントが設計の空白を推測で埋めた跡です。実装後に気づくより、計画の段階で止めるほうがはるかに安く済みます。検証の進め方全般は<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/#phase3" target="_blank" rel="noopener">Preflight Guideの「検証のループ」</a>を参照してください。
+    </p>
+  </div>
+
   <h3>Mermaid記法 — AIとの共通言語</h3>
 
   <p>Mermaid記法は、テキストから図を生成できる記法で、AIとの設計コミュニケーションに非常に適しています。「手書きの図」は人間には伝わりますが、AIには伝わりません。Mermaid記法なら、テキストとして渡せるうえに、図としても表示できます。</p>
@@ -958,22 +1037,22 @@
       <tr>
         <td>画面遷移図</td>
         <td>画面間の移動経路</td>
-        <td><code class="inline">graph TD; A[ログイン] --> B[一覧]</code></td>
+        <td><code class="inline">flowchart TD<br>&nbsp;&nbsp;A[ログイン] --&gt; B[一覧]</code></td>
       </tr>
       <tr>
         <td>ER図</td>
         <td>データの構造と関係</td>
-        <td><code class="inline">erDiagram; USER ||--o{ POST : writes</code></td>
+        <td><code class="inline">erDiagram<br>&nbsp;&nbsp;USER ||--o{ POST : writes</code></td>
       </tr>
       <tr>
         <td>状態遷移図</td>
         <td>データの状態変化</td>
-        <td><code class="inline">stateDiagram-v2; draft --> published : 公開</code></td>
+        <td><code class="inline">stateDiagram-v2<br>&nbsp;&nbsp;draft --&gt; published : 公開</code></td>
       </tr>
       <tr>
         <td>シーケンス図</td>
         <td>処理の順序と主体</td>
-        <td><code class="inline">sequenceDiagram; User->>API: POST /articles</code></td>
+        <td><code class="inline">sequenceDiagram<br>&nbsp;&nbsp;User-&gt;&gt;API: POST /articles</code></td>
       </tr>
     </tbody>
   </table>
@@ -981,14 +1060,16 @@
   <div class="callout info">
     <div class="callout-title">💡 Mermaid記法を学ぶ必要はない</div>
     <p class="text-sm mb-0">
-      Mermaid記法そのものを暗記する必要はありません。「画面遷移図をMermaid記法で書いて」とAIに依頼すれば書いてくれます。大事なのは「こういう図が存在し、AIに渡せる」ということを知っていることです。
+      Mermaid記法そのものを暗記する必要はありません。「画面遷移図をMermaid記法で書いて」とAIに依頼すれば書いてくれます。大事なのは「こういう図が存在し、AIに渡せる」ということを知っていることです。<br>
+      ただし、AIが書いたMermaidの図が文法エラーで表示されないこともあります（図の種類によっては、1行目の後を改行して書く必要がある、など細かな決まりがあります）。Mermaid の表示に対応したエディタやサービスに貼り付けて、<strong>図として表示されるか</strong>を一度確認しておくと安心です。
     </p>
   </div>
 
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">自分のプロジェクトのルールファイルを作りたいとき</div>
-    <code>以下のプロジェクトのために、バイブコーディング用の「プロジェクトルールファイル」を作成してください。
+    <code>以下のプロジェクトのために、AIエージェント向けのルールファイル（AGENTS.md）のうち「設計方針」の部分を作成してください。
+まだコードは書かず、ファイルも変更しないでください。
 
 プロジェクト：[あなたのプロジェクトの説明]
 使用技術：[フレームワーク、DB、外部サービスなど。未定ならその旨記載]
@@ -1003,7 +1084,10 @@
 5. 命名規則（テーブル名、カラム名、API endpoint、ファイル名）
 6. 状態遷移ルール（主要データのステータスと遷移条件）
 
-Cursor の .cursorrules または Claude の Project Instructions としてそのまま使えるMarkdown形式で出力してください。</code>
+7. 設計文書の置き場所（画面・データ・状態遷移の詳細を docs/ 配下のどのファイルに分けるか）
+
+ルールファイル本体は短く保ち、詳細は設計文書へのリンクにしてください。
+最後に、この設計方針から導ける確認項目（許可しない状態遷移、入力制約、ロールごとの権限）を一覧にしてください。実装後にテストとして使います。</code>
   </div>
 </section>
 
@@ -1015,7 +1099,7 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
 
   <div class="epigraph">
     <p>設計は「保険」のようなものである。何事もなければ無駄に見えるが、問題が起きたときに設計があるかないかで、被害の大きさが桁違いに変わる。</p>
-    <p>ただし保険と同じで、かけすぎれば本来の活動（実装）に使える資源が減る。バイブコーディングにおける設計の目的は、正式な設計書を完成させることではなく、AIの出力を制御可能な水準に保つことである。</p>
+    <p>ただし保険と同じで、かけすぎれば本来の活動（実装）に使える資源が減る。エージェンティック・コーディングにおける設計の目的は、正式な設計書を完成させることではなく、AIエージェントの出力を制御でき、かつ確かめられる水準に保つことである。</p>
   </div>
 
   <p>ここまで4章にわたって設計の各要素を解説してきましたが、すべてのプロジェクトですべてを網羅する必要はありません。重要なのは、<strong>プロジェクトの規模と性質に応じて、設計の「濃淡」をつけること</strong>です。</p>
@@ -1049,7 +1133,7 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
         <td><strong>公開サービス</strong></td>
         <td>不特定多数が利用するWebサービス</td>
         <td>上記に加え、セキュリティ設計、負荷設計、運用設計</td>
-        <td>バイブコーディングの範囲を超えている可能性</td>
+        <td>個人がAIエージェントと進められる範囲を超えている可能性。専門家のレビューを検討</td>
       </tr>
     </tbody>
   </table>
@@ -1071,7 +1155,8 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
     </div>
   </div>
 
-  <p>バイブコーディングにおける設計の匙加減とは、<strong>「どこに負債を意図的に残し、どこは今のうちにちゃんとやるか」を自覚的に判断すること</strong>です。</p>
+  <p>AIエージェントと開発するときの設計の匙加減とは、<strong>「どこに負債を意図的に残し、どこは今のうちにちゃんとやるか」を自覚的に判断すること</strong>です。</p>
+  <p>エージェントは作業が速いぶん、無自覚な負債も速く積み上がります。人間が数日かけて書いていた量のコードが短時間で増えるため、「後で直せばいい」と思っていた箇所の上に、気づかないうちに多くの機能が乗ってしまいます。意図的に省略した箇所は、ルールファイルや設計文書に「今は簡易実装。○○のときに見直す」と書き残しておくと、エージェントにも人間にも負債の所在が見えるようになります。</p>
 
   <h3>「設計を始める前に考えること」と「設計中にやめる判断」</h3>
 
@@ -1092,7 +1177,8 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
       <div class="card-desc">
         「次に考えるべきこと」が出てこなくなったら十分。<br>
         30分考えて新しい問いが浮かばなければ、実装に進んでよい。<br>
-        設計は一度で完璧にするものではなく、実装しながら修正するもの
+        設計は一度で完璧にするものではなく、実装しながら修正するもの。<br>
+        → 修正したら、設計文書も一緒に更新させる
       </div>
     </div>
   </div>
@@ -1110,7 +1196,7 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">設計の妥当な深度を判断したいとき</div>
-    <code>以下のプロジェクトについて、バイブコーディングでの設計投資の妥当なレベルを判断してください。
+    <code>以下のプロジェクトについて、AIエージェントに実装を任せる前の設計投資の妥当なレベルを判断してください。
 
 プロジェクト：[あなたのプロジェクトの説明]
 利用期間：[使い捨て / 数ヶ月 / 1年以上]
@@ -1122,7 +1208,7 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
 2. データ設計：項目リストだけでよいか、ER図が必要か
 3. 状態遷移：テキストで十分か、図が必要か
 4. システム構成：フロントのみで十分か、バックエンドが必要か
-5. ルールファイル：必要か、不要か
+5. ルールファイル（AGENTS.md など）と設計文書：必要か、どの程度の分量にするか
 6. 「今は省略してよいが、将来必要になる」設計項目
 
 各判断について、「なぜそのレベルで十分か」「何がトリガーで次のレベルが必要になるか」を説明してください。</code>
@@ -1225,17 +1311,33 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
       <span class="q">「自前で実装すべきでない」領域を特定したか？</span>
       <span class="hint">認証、決済、暗号化は原則として既存サービスに委ねる</span>
     </li>
+    <li>
+      <span class="q">エージェントが選んだ技術や追加したライブラリ・外部サービスを把握しているか？</span>
+      <span class="hint">指定しなかった部分は、エージェントが黙って選んでいる</span>
+    </li>
   </ul>
 
-  <h3>📝 E. AIへの伝達</h3>
+  <h3>📝 E. AIへの伝達と検証</h3>
   <ul class="checklist">
     <li>
       <span class="q">プロジェクトのルールファイル（横断的な設計方針）を作成したか？</span>
-      <span class="hint">ID方式、日時の扱い、削除方針、エラー処理、命名規則</span>
+      <span class="hint">AGENTS.md など。ID方式、日時の扱い、削除方針、エラー処理、命名規則。短く保つ</span>
     </li>
     <li>
       <span class="q">主要な図（画面遷移、ER図、状態遷移）をテキストベースで用意したか？</span>
       <span class="hint">Mermaid記法やプレーンテキストでAIに渡せる形式</span>
+    </li>
+    <li>
+      <span class="q">設計文書をプロジェクト内のファイルとして置き、ルールファイルから参照させたか？</span>
+      <span class="hint">チャットで伝えた設計は、会話が長くなると取りこぼされる</span>
+    </li>
+    <li>
+      <span class="q">実装の前にエージェントの計画を出させ、設計と突き合わせたか？</span>
+      <span class="hint">設計にないテーブル・状態・外部サービスが含まれていないか</span>
+    </li>
+    <li>
+      <span class="q">設計から確認項目（許可しない遷移、入力制約、ロールごとの権限）を作ったか？</span>
+      <span class="hint">エージェントの「完了しました」を受け入れる基準になる</span>
     </li>
     <li>
       <span class="q">機能を依頼する順序を決めたか？</span>
@@ -1306,21 +1408,25 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
     <div class="kw-item">シーケンス図 <span class="kw-en">Sequence Diagram</span></div>
     <div class="kw-item">技術的負債 <span class="kw-en">Technical Debt</span></div>
     <div class="kw-item">ルールファイル <span class="kw-en">Rules File</span></div>
+    <div class="kw-item">AGENTS.md <span class="kw-en">Agent Instructions</span></div>
+    <div class="kw-item">受入基準 <span class="kw-en">Acceptance Criteria</span></div>
+    <div class="kw-item">コンテキスト <span class="kw-en">Context Window</span></div>
+    <div class="kw-item">プランモード <span class="kw-en">Plan Mode</span></div>
   </div>
 
   <div class="deepdive mt-md">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">知らない用語について体系的に学びたいとき</div>
-    <code>以下の用語について、バイブコーディング（AIにコードを書かせる開発手法）における「設計」の文脈で教えてください。
+    <code>以下の用語について、エージェンティック・コーディング（AIエージェントに計画・実装・テストを任せる開発手法）における「設計」の文脈で教えてください。
 
 用語：[ここに用語を入れる]
 
 以下の形式で回答してください：
 1. 一言での定義
-2. なぜバイブコーディングの設計段階で重要か（知らないとどんな問題が起きるか）
+2. なぜAIエージェントを使った開発の設計段階で重要か（知らないとどんな問題が起きるか）
 3. 具体例：Webアプリ（例：備品予約システムや読書記録アプリ）を例にした説明
 4. 関連する概念（この用語を理解すると次に学ぶべき概念）
-5. AIへの指示に活かすための実践的なアドバイス1つ
+5. AIエージェントへの指示や結果の確認に活かすための実践的なアドバイス1つ
 
 プログラミング初学者向けに、専門用語の初出時には簡単な説明を添えてください。</code>
   </div>
@@ -1333,15 +1439,15 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
   <div class="footer-inner">
     <p><strong>公開情報</strong></p>
     <p>
-      バージョン: v0.1.1<br>
-      最終更新: 2026-02-15<br>
+      バージョン: v0.2.0<br>
+      最終更新: 2026-12-13<br>
       更新方針: 必要時に随時更新（静的サイト運用）
     </p>
     <p><strong>関連ガイド</strong></p>
     <p>
-      本ガイドは「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Vibe Coding Preflight Guide</a>」の設計章を深掘りした独立文書です。
-      要件定義・品質・安全性については Preflight Guide を参照してください。<br>
-      また生成AIを活用したコーディングについては姉妹ページの「<a href="https://hirokioshiro.github.io/ai_coding_guide/" target="_blank" rel="noopener">AI Coding Guide</a>」も参照してください。
+      本ガイドは「<a href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/" target="_blank" rel="noopener">Agentic Coding Preflight Guide</a>」の設計章を深掘りした独立文書です。
+      要件定義・品質・安全性、AIエージェントとの協働の進め方については Preflight Guide を参照してください。<br>
+      セキュリティについては「<a href="https://hirokioshiro.github.io/vibe_coding_security_guide/" target="_blank" rel="noopener">Vibe Coding Security Guide</a>」、生成AIを活用したコーディングについては「<a href="https://hirokioshiro.github.io/ai_coding_guide/" target="_blank" rel="noopener">AI Coding Companion Guide</a>」も参照してください。
     </p>
     <p><strong>参照元</strong></p>
     <p>
@@ -1355,10 +1461,15 @@ Cursor の .cursorrules または Claude の Project Instructions としてそ�
       <a href="https://www.ipa.go.jp/archive/files/000004509.pdf" target="_blank" rel="noopener">データモデル編</a><br>
       IPA「共通フレーム2013」— <a href="https://www.ipa.go.jp/archive/files/000027415.pdf" target="_blank" rel="noopener">共通フレーム2013の概説</a><br>
       Mermaid公式ドキュメント —
-      <a href="https://mermaid.js.org/" target="_blank" rel="noopener">mermaid.js.org</a>
+      <a href="https://mermaid.js.org/" target="_blank" rel="noopener">mermaid.js.org</a><br>
+      AGENTS.md —
+      <a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a><br>
+      Claude Code ドキュメント「How Claude remembers your project」（CLAUDE.md と AGENTS.md）—
+      <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">code.claude.com</a>
     </p>
     <p class="mt-16">
       本ガイドは、バイブコーディングにおける設計知識の必要性を背景に、非エンジニアの学習リソースとして生成AIを活用して作成したものです。
+      v0.2.0 で、AIエージェントが計画・実装・テストを担うエージェンティック・コーディングを前提とした内容に更新しました（URLは変更していません）。
       内容はIPA公開資料および一般的なソフトウェアエンジニアリングの知識体系に基づいています。
     </p>
   </div>
